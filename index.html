@@ -2621,7 +2621,7 @@ function abrirPanelAdmin(){
 }
 function renderPanelAdmin(){
  let o=document.getElementById("adminPanel");
- if(!o){o=document.createElement("div");o.id="adminPanel";o.style.cssText="position:fixed;inset:0;z-index:9998;background:#f4f6fc;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto";document.body.appendChild(o)}
+ if(!o){o=document.createElement("div");o.id="adminPanel";o.style.cssText="position:fixed;inset:0;z-index:10000;background:#f4f6fc;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto";document.body.appendChild(o)}
  const log=ls(LOG_KEY,[]);
  const cuenta=e=>log.filter(r=>r.estado===e).length;
  const hayBloqueo=!!ls(LOCK_KEY,null);
@@ -2721,6 +2721,7 @@ document.getElementById("student").addEventListener("input",e=>{
  abrirPanelAdmin();
 });
 renderSubjects();
+if(location.hash==="#panel"){history.replaceState(null,"",location.pathname);setTimeout(abrirPanelAdmin,300)}
 {const bl=ls(LOCK_KEY,null);if(bl&&bl.estado!=="finalizado")showLockScreen()}
 </script>
 </body>
