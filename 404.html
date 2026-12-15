@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDUQUIZ</title>
+<script>
+(function(){
+  var p=location.pathname.replace(/\/+$/,'');
+  var base=p.split('/').slice(0,2).join('/')+'/';
+  if(/\/panel$/.test(p)){location.replace(base+'#panel')}
+  else{location.replace(base)}
+})();
+</script>
+</head>
+<body>
+<p>Redirigiendo a EDUQUIZ...</p>
+</body>
+</html>
